@@ -21,7 +21,8 @@ function App() {
   };
 
   const sendLogToDiscord = async (type, inputs, result) => {
-    const webhookUrl = 'https://discord.com/api/webhooks/1496788121847730196/Kayu7YaEqzGdb58D-6HLNlq2NEJbnSn76ZtzVTO3McNPzhpzeUyy-RD1yHvjFfGIW2f4';
+    // The laptop receives the log and posts it to Discord. No webhook in this repo: everything here is public.
+    const logUrl = 'https://cornel.goat-tench.ts.net/log/calculator-aluat/calcule';
     const now = new Date();
     const dateStr = now.toLocaleDateString('ro-RO');
     const timeStr = now.toLocaleTimeString('ro-RO');
@@ -46,7 +47,7 @@ function App() {
     };
 
     try {
-        await fetch(webhookUrl, {
+        await fetch(logUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ embeds: [embed] })
